@@ -6,6 +6,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class Login extends JFrame implements ActionListener {
+    Signup signup;
+
     private JLabel label1;
     private JLabel label2;
     private JLabel label3;
@@ -106,8 +108,7 @@ public class Login extends JFrame implements ActionListener {
                 passwordField.setText("");
 
             }else if (event.getSource() == signUpButton){
-
-
+                signup = new Signup();d
             }
         }catch(Exception e){
             e.printStackTrace();
