@@ -6,6 +6,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.util.Random;
 
 public class Signup extends JFrame implements ActionListener {
@@ -17,7 +19,7 @@ public class Signup extends JFrame implements ActionListener {
     JTextField textFName;
     JDateChooser calendar;
     JTextField textEmail;
-    JRadioButton r1,r2, s1, s2,s3;
+    JRadioButton r1,r2, s1, s2, r3;
     JButton next;
 
     Random ran = new Random();
@@ -96,9 +98,16 @@ public class Signup extends JFrame implements ActionListener {
         r2.setFont(new Font("Raleway",Font.BOLD,14));
         add(r2);
 
+        r3 = new JRadioButton("Others");
+        r3.setBounds(600,290,100,30);
+        r3.setBackground(new Color(222,255,228));
+        r3.setFont(new Font("Raleway",Font.BOLD,14));
+        add(r3);
+
         ButtonGroup genderButtons = new ButtonGroup();
         genderButtons.add(r1);
         genderButtons.add(r2);
+        genderButtons.add(r3);
 
         JLabel labelEmail = new JLabel("Email Address :");
         labelEmail.setBounds(100,390,200,30);
@@ -127,16 +136,9 @@ public class Signup extends JFrame implements ActionListener {
         s2.setFont(new Font("Raleway",Font.BOLD,14));
         add(s2);
 
-        s3 = new JRadioButton("Others");
-        s3.setBounds(600,440,100,30);
-        s3.setBackground(new Color(222,255,228));
-        s3.setFont(new Font("Raleway",Font.BOLD,14));
-        add(s3);
-
         ButtonGroup statusButtons = new ButtonGroup();
         statusButtons.add(s1);
         statusButtons.add(s2);
-        statusButtons.add(s3);
 
 
         JLabel labelAddress = new JLabel("Address :");
@@ -197,6 +199,52 @@ public class Signup extends JFrame implements ActionListener {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }
     public void actionPerformed(ActionEvent e){
+        var applicationNO = this.applicationNO;
+        var name = textName.getText();
+        var fName = textFName.getText();
+        var email = textEmail.getText();
+        var city = textCity.getText();
+        var state = textState.getText();
+        var pin = textPin.getText();
+        var address = textAddress.getText();
+        String dob = ((JTextField) calendar.getDateEditor().getUiComponent()).getText();
+        String maritalStatus =  s1.isSelected() ? "Married" : "Unmarried";
+        String gender = null;
+        if (r1.isSelected())
+            gender = "Male";
+        else if (r2.isSelected())
+            gender = "Female";
+        else
+            gender = "Others";
+        try{
+            if (textName.getText().equals(""))
+                JOptionPane.showMessageDialog(null,"Fill all the fields !!!!");
+            else{
+                Connection con = DBConnection.getConnection.get();
+                String query = """
+                        INSERT INTO signup (form_no, name , father_name, dob , email , gender ,
+                        marital_status, address , city , state , pin_code)
+                        VALUES (?,?,?,?,?,?,?,?,?,?,?);
+                        """;
+                PreparedStatement preparedStatement = con.prepareStatement(query);
+                preparedStatement.setString(1,applicationNO);
+                preparedStatement.setString(2,name);
+                preparedStatement.setString(3,fName);
+                preparedStatement.setString(4,dob);
+                preparedStatement.setString(5,email);
+                preparedStatement.setString(6,gender);
+                preparedStatement.setString(7,maritalStatus);
+                preparedStatement.setString(8,address);
+                preparedStatement.setString(9,city);
+                preparedStatement.setString(10,state);
+                preparedStatement.setString(11,pin);
+                preparedStatement.executeUpdate();
+                new Signup2();
+                setVisible(false);
+            }
+        }catch (Exception E){
+            E.printStackTrace();
+        }
 
     }
 

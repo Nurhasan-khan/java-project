@@ -108,7 +108,7 @@ public class Login extends JFrame implements ActionListener {
                 passwordField.setText("");
 
             }else if (event.getSource() == signUpButton){
-                signup = new Signup();d
+                signup = new Signup();
             }
         }catch(Exception e){
             e.printStackTrace();
