@@ -36,7 +36,7 @@ public class Signup extends JFrame implements ActionListener {
         image1.setBounds(25, 10, 100, 100);
         add(image1);
 
-        JLabel label1 = new JLabel("APPLICATION FORM NO."+applicationNO);
+        JLabel label1 = new JLabel("APPLICATION FORM NO. "+applicationNO);
         label1.setBounds(160,20,600,40);
         label1.setFont(new Font("raleway",Font.BOLD,22));
         add(label1);
