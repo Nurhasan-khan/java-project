@@ -71,7 +71,7 @@ public class Signup extends JFrame implements ActionListener {
         textFName.setFont(new Font("Arial",Font.BOLD,14));
         add(textFName);
 
-        JLabel labelDOB = new JLabel("Date Of Birth :");
+        JLabel labelDOB = new JLabel("Date of Birth :");
         labelDOB.setBounds(100,340,200,30);
         labelDOB.setFont(new Font("Raleway",Font.BOLD,22));
         add(labelDOB);
