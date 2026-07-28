@@ -14,7 +14,6 @@ public class CTrack {
         CTrack main = new CTrack();
         main.run();
         Connection con = DBconnection.getSupplierConnection.get();
-//        System.out.println(con.getMetaData().getSQLKeywords());
         con.close();
     }
     private void run(){
